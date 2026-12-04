@@ -11,4 +11,4 @@ Public hardware information and permanent QR redirects. No private CAD, source h
 - Install test dependencies with `python -m pip install -r requirements.txt`.
 - Run `python generate.py --check --against <previous-registry.json>` before publishing; removed/reassigned IDs and generated drift fail. CI checks against the previous push/PR base.
 - Private `HW/common_blocks` owns placement and physical qualification; publishing an information page never establishes fabrication approval.
-- Author and committer for this work: `irshad ahamed <irshad9in@gmail.com>`.
+- Commit with this checkout's configured git identity; do not write email addresses into tracked files.
