@@ -3,6 +3,7 @@ import json
 from PIL import Image, ImageFilter, ImageOps
 import qrcode
 import zxingcpp
+from qrcode.util import MODE_8BIT_BYTE, MODE_ALPHA_NUM, QRData
 from generate import BASE, ROOT
 
 
@@ -26,3 +27,12 @@ class QRTests(unittest.TestCase):
                     result = zxingcpp.read_barcode(img)
                     self.assertIsNotNone(result)
                     self.assertEqual(result.text, url)
+
+    def test_compact_payload_decodes(self):
+        # Vinyan V 1.1 (019) prints this shorter form; Pages redirects /h/019 to /h/019/.
+        parts = [(b'HTTPS://IRSHAD-JS.GITHUB.IO/', MODE_ALPHA_NUM), (b'h', MODE_8BIT_BYTE), (b'/019', MODE_ALPHA_NUM)]
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=4)
+        for text, mode in parts: qr.add_data(QRData(text, mode=mode), optimize=0)
+        qr.make(fit=True)
+        self.assertEqual(qr.version, 2)
+        self.assertEqual(zxingcpp.read_barcode(qr.make_image().convert('RGB')).text, 'HTTPS://IRSHAD-JS.GITHUB.IO/h/019')

@@ -4,7 +4,7 @@ Public hardware information and permanent QR entry points owned by irshad-js.
 
 Hardware index: https://irshad-js.github.io/h/
 
-Printed QR codes encode `https://irshad-js.github.io/h/<ID>/`. Each immutable ID identifies a hardware revision; `registry.json` selects its current HTTPS destination. The first 18 destinations are reviewed information pages under `/h/info/<ID>/`, generated from `hardware.json`. Update destinations when product pages move; retain IDs and information pages indefinitely.
+Printed QR codes encode `https://irshad-js.github.io/h/<ID>/`. Each immutable ID identifies a hardware revision; `registry.json` selects its current HTTPS destination. Vinyan V 1.1 (019) prints the shorter form `HTTPS://IRSHAD-JS.GITHUB.IO/h/<ID>`, which GitHub Pages redirects to the same page; `h` must stay lowercase. The first 19 destinations are reviewed information pages under `/h/info/<ID>/`, generated from `hardware.json`. Update destinations when product pages move; retain IDs and information pages indefinitely.
 
 | IDs | Hardware |
 |---|---|
@@ -13,6 +13,7 @@ Printed QR codes encode `https://irshad-js.github.io/h/<ID>/`. Each immutable ID
 | 008–011 | OLED, potentiometer, push button, soil moisture |
 | 012–014 | USB-C PD supply, ultrasonic carrier, WS2812B RGB |
 | 015–018 | 16×8 0402, 16×8 0805, 8×8 0402, 8×8 0805 matrices |
+| 019 | Vinyan V 1.1 (001 stays for V 1.0) |
 
 The original `test` route remains available.
 

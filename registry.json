@@ -99,6 +99,11 @@
       "name": "LED matrix 8×8 0805",
       "revision": "1.0",
       "url": "https://irshad-js.github.io/h/info/018/"
+    },
+    "019": {
+      "name": "Vinyan",
+      "revision": "V 1.1",
+      "url": "https://irshad-js.github.io/h/info/019/"
     }
   }
 }

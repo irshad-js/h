@@ -18,12 +18,13 @@ with sync_playwright() as p:
         page = context.new_page()
         for key, item in data['routes'].items():
             url = f'{BASE}/{key}/'
-            for suffix in ['', '?url=https://example.org/']:
-                page.goto(url + suffix, wait_until='domcontentloaded')
+            compact = f'HTTPS://IRSHAD-JS.GITHUB.IO/h/{key}'  # Short printed form, no trailing slash.
+            for printed in [url, url + '?url=https://example.org/', compact]:
+                page.goto(printed, wait_until='domcontentloaded')
                 page.wait_for_url(item['url'], wait_until='domcontentloaded')
                 if key.isdecimal():
                     assert page.get_by_role('heading', name=item['name'], exact=True).is_visible()
-                results.append({'id': key, 'test': 'live_redirect', 'input': url + suffix, 'destination': page.url})
+                results.append({'id': key, 'test': 'live_redirect', 'input': printed, 'destination': page.url})
     with browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844}) as context:
         page = context.new_page()
         for key, item in data['routes'].items():

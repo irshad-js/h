@@ -87,7 +87,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_every_hardware_id_has_information(self):
         info = json.loads((ROOT / 'hardware.json').read_text(encoding='utf-8'))
-        self.assertEqual(set(info), {f'{i:03}' for i in range(1, 19)})
+        self.assertEqual(set(info), {f'{i:03}' for i in range(1, 20)})
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             generate(self.data, out, info)
